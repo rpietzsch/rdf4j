@@ -100,6 +100,15 @@ public class EndpointFactoryTest extends SPARQLBaseTest {
 
 		assertThat(endpoints.size()).isEqualTo(3);
 
+		// fedx:writable is honored for all member types, not just NativeStore (GH-XXXX)
+		Endpoint sparqlEndpoint = endpoints.get(0);
+		assertThat(sparqlEndpoint.getName()).isEqualTo("http://dbpedia");
+		assertThat(sparqlEndpoint.isWritable()).isTrue();
+
+		Endpoint remoteRepository = endpoints.get(1);
+		assertThat(remoteRepository.getName()).isEqualTo("http://dbpedia.local");
+		assertThat(remoteRepository.isWritable()).isTrue();
+
 		Endpoint nativeStore = endpoints.get(2);
 		assertThat(nativeStore.getName()).isEqualTo("http://dbpedia.native");
 		assertThat(nativeStore.getId()).isEqualTo("dbmodel");

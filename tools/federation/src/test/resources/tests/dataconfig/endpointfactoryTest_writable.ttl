@@ -3,12 +3,14 @@
 
 <http://dbpedia> a sd:Service ;
 	fedx:store "SPARQLEndpoint";
-	sd:endpoint "http://dbpedia.org/sparql".
+	sd:endpoint "http://dbpedia.org/sparql" ;
+	fedx:writable true .
 
 <http://dbpedia.local> a sd:Service ;
 	fedx:store "RemoteRepository";
 	fedx:repositoryServer "http://10.212.10.29:8088/rdf4j-server";
-	fedx:repositoryName "dbpedia".
+	fedx:repositoryName "dbpedia" ;
+	fedx:writable true .
 
 <http://dbpedia.native> a sd:Service ;
 	fedx:store "NativeStore" ;

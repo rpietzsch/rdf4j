@@ -10,9 +10,12 @@
  *******************************************************************************/
 package org.eclipse.rdf4j.federated.endpoint.provider;
 
+import static org.eclipse.rdf4j.model.util.Models.getPropertyLiteral;
+
 import org.eclipse.rdf4j.federated.endpoint.EndpointType;
 import org.eclipse.rdf4j.federated.endpoint.ResolvableEndpoint;
 import org.eclipse.rdf4j.federated.util.Vocabulary;
+import org.eclipse.rdf4j.model.Literal;
 import org.eclipse.rdf4j.model.Model;
 import org.eclipse.rdf4j.model.Resource;
 import org.eclipse.rdf4j.repository.Repository;
@@ -54,6 +57,11 @@ public class ResolvableRepositoryInformation extends RepositoryInformation {
 
 		// name: the node's value
 		setProperty("name", repNode.stringValue());
+
+		// writable
+		setWritable(getPropertyLiteral(graph, repNode, Vocabulary.FEDX.WRITABLE)
+				.map(Literal::booleanValue)
+				.orElse(false));
 
 		// location
 		Model repositoryId = graph.filter(repNode, Vocabulary.FEDX.REPOSITORY_NAME, null);
